@@ -1,0 +1,51 @@
+name: sql-debug-env
+version: 1.0.0
+description: SQL Debug Environment for training AI agents to identify, diagnose, and fix broken SQL queries.
+
+client:
+  class_name: SQLDebugClient
+  module: client.sql_debug_client
+
+action:
+  class_name: SQLDebugAction
+  module: server.models
+
+observation:
+  class_name: SQLDebugObservation
+  module: server.models
+
+default_image: sql-debug-env:latest
+spec_version: "1.0"
+
+tasks:
+  easy:
+    name: "Syntax Fixer"
+    description: "Fix SQL queries with clear syntax errors (missing commas, typos, wrong keywords)"
+    max_steps: 10
+    target_score: 0.85
+    num_queries: 5
+
+  medium:
+    name: "Logic Debugger"
+    description: "Fix SQL with wrong JOIN conditions, incorrect WHERE clauses, bad aggregations"
+    max_steps: 15
+    target_score: 0.75
+    num_queries: 5
+
+  hard:
+    name: "Schema-Aware Optimizer"
+    description: "Fix multi-table queries with schema violations and optimize"
+    max_steps: 20
+    target_score: 0.65
+    num_queries: 5
+
+app_port: 7860
+app_file: server/app.py
+
+author: "Hackathon Participant"
+license: "MIT"
+tags:
+  - sql
+  - debugging
+  - database
+  - code-fix
